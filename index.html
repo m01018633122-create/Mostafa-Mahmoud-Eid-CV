@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mostafa Mahmoud Eid | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ===== THEME ===== */
+
+:root{
+--bg:linear-gradient(135deg,#f9fbff,#eef4ff);
+--card:rgba(255,255,255,0.9);
+--text:#1e293b;
+--primary:#2563eb;
+--accent:#f59e0b;
+--soft:#e0ecff;
+--shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+body.dark{
+--bg:linear-gradient(135deg,#0f172a,#1e293b);
+--card:rgba(30,41,59,0.9);
+--text:#f1f5f9;
+--primary:#38bdf8;
+--accent:#fb923c;
+--soft:#334155;
+--shadow:0 15px 40px rgba(0,0,0,.5);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+transition:.4s;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:var(--card);
+backdrop-filter:blur(15px);
+box-shadow:var(--shadow);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-weight:700;
+font-size:20px;
+color:var(--primary);
+}
+
+.nav-links a{
+margin:0 15px;
+text-decoration:none;
+color:var(--text);
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+/* ===== THEME BUTTON ===== */
+
+.toggle-btn{
+display:flex;
+align-items:center;
+gap:8px;
+padding:8px 16px;
+border-radius:20px;
+border:none;
+cursor:pointer;
+background:var(--primary);
+color:white;
+font-weight:500;
+}
+
+.toggle-btn i{
+font-size:14px;
+}
+
+/* ===== PHONE BUTTON ===== */
+
+.phone-btn{
+background:var(--accent);
+color:white;
+padding:8px 18px;
+border-radius:25px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* ===== MAIN CARD ===== */
+
+.container{
+display:flex;
+justify-content:center;
+padding:60px 20px;
+}
+
+.profile-card{
+background:var(--card);
+width:90%;
+max-width:1100px;
+border-radius:30px;
+padding:50px;
+box-shadow:var(--shadow);
+display:flex;
+flex-wrap:wrap;
+gap:50px;
+animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.profile-left{
+flex:1;
+text-align:center;
+}
+
+.profile-left img{
+width:260px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.profile-left h1{
+margin-top:20px;
+font-size:28px;
+}
+
+.profile-left span{
+display:inline-block;
+margin-top:10px;
+padding:6px 16px;
+background:var(--primary);
+color:white;
+border-radius:20px;
+font-size:14px;
+}
+
+.cv-btn{
+display:inline-block;
+margin-top:15px;
+padding:10px 20px;
+background:var(--primary);
+color:white;
+border-radius:25px;
+text-decoration:none;
+}
+
+.socials{
+margin-top:20px;
+}
+
+.socials a{
+font-size:22px;
+margin:0 10px;
+color:var(--primary);
+transition:.3s;
+}
+
+.socials a:hover{
+transform:scale(1.2);
+color:var(--accent);
+}
+
+/* ===== INFO BOX ===== */
+
+.profile-right{
+flex:1.5;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.info-box{
+background:var(--soft);
+padding:20px;
+border-radius:20px;
+transition:.3s;
+}
+
+.info-box h4{
+display:flex;
+align-items:center;
+gap:8px;
+color:var(--primary);
+margin-bottom:5px;
+}
+
+.info-box:hover{
+transform:translateY(-6px);
+}
+
+/* ===== SECTIONS ===== */
+
+.section{
+margin-top:50px;
+width:100%;
+}
+
+.section h2{
+color:var(--primary);
+margin-bottom:15px;
+}
+
+/* ===== SKILLS ===== */
+
+.progress{
+background:#dbeafe;
+height:8px;
+border-radius:20px;
+margin-bottom:15px;
+overflow:hidden;
+}
+
+.progress div{
+height:8px;
+background:var(--primary);
+}
+
+/* ===== PROJECTS ===== */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.project-card{
+background:var(--soft);
+padding:20px;
+border-radius:20px;
+transition:.3s;
+}
+
+.project-card:hover{
+transform:translateY(-8px);
+}
+
+/* ===== WHATSAPP ===== */
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+font-size:24px;
+padding:14px;
+border-radius:50%;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.profile-card{
+flex-direction:column;
+}
+
+.navbar{
+flex-direction:column;
+gap:10px;
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">💻 Mostafa Mahmoud Eid</div>
+
+<div class="nav-links">
+<a href="#profile">Profile</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+</div>
+
+<div class="nav-right">
+
+<button class="toggle-btn" onclick="toggleTheme()">
+<i id="themeIcon" class="fa-solid fa-moon"></i>
+<span id="themeText">Dark</span>
+</button>
+
+<a href="tel:01146191185" class="phone-btn">
+<i class="fa-solid fa-phone"></i>
+</a>
+
+</div>
+
+</div>
+
+<div class="container" id="profile">
+
+<div class="profile-card">
+
+<div class="profile-left">
+
+<img src="mostafa.jpg.jpeg">
+
+<h1>Mostafa Mahmoud Eid</h1>
+
+<span>Computer Science Student</span>
+
+<a href="#" class="cv-btn">
+<i class="fa-solid fa-download"></i> Download CV
+</a>
+
+<div class="socials">
+
+<a href="#"><i class="fa-brands fa-facebook"></i></a>
+<a href="#"><i class="fa-brands fa-linkedin"></i></a>
+<a href="#"><i class="fa-brands fa-github"></i></a>
+
+</div>
+
+</div>
+
+<div class="profile-right">
+
+<div class="info-box">
+<h4><i class="fa-solid fa-phone"></i> Phone</h4>
+<p>01146191185</p>
+</div>
+
+<div class="info-box">
+<h4><i class="fa-solid fa-envelope"></i> Email</h4>
+<p>m01018633122@gmail.com</p>
+</div>
+
+<div class="info-box">
+<h4><i class="fa-solid fa-location-dot"></i> Location</h4>
+<p>Sharqia, Egypt</p>
+</div>
+
+<div class="info-box">
+<h4><i class="fa-solid fa-graduation-cap"></i> University</h4>
+<p>Port Said University</p>
+</div>
+
+</div>
+
+<div class="section" id="education">
+
+<h2>Education</h2>
+
+<p>Bachelor of Computers and Information – Port Said University</p>
+
+</div>
+
+<div class="section" id="skills">
+
+<h2>Programming Languages</h2>
+
+<p><i class="fa-brands fa-html5"></i> HTML & CSS</p>
+<div class="progress"><div style="width:90%"></div></div>
+
+<p><i class="fa-brands fa-python"></i> Python</p>
+<div class="progress"><div style="width:80%"></div></div>
+
+<p><i class="fa-solid fa-code"></i> C++</p>
+<div class="progress"><div style="width:70%"></div></div>
+
+<p><i class="fa-brands fa-java"></i> Java</p>
+<div class="progress"><div style="width:65%"></div></div>
+
+</div>
+
+<div class="section" id="projects">
+
+<h2>Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+<h3>Portfolio Website</h3>
+<p>Personal website built using HTML, CSS and responsive design.</p>
+</div>
+
+<div class="project-card">
+<h3>Python Chatbot</h3>
+<p>Virtual Health Assistant chatbot using Python.</p>
+</div>
+
+<div class="project-card">
+<h3>Excel Data Analysis</h3>
+<p>Data entry and analysis using Microsoft Excel.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<a href="https://wa.me/201146191185" class="whatsapp">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+
+function toggleTheme(){
+
+document.body.classList.toggle("dark")
+
+let icon = document.getElementById("themeIcon")
+let text = document.getElementById("themeText")
+
+if(document.body.classList.contains("dark")){
+
+icon.className="fa-solid fa-sun"
+text.innerText="Light"
+
+}else{
+
+icon.className="fa-solid fa-moon"
+text.innerText="Dark"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
